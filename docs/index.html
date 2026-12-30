@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation | Tuis</title>
-  <meta name="description" content="Installation guide, configuration, and self-hosting documentation for Tuis.">
+  <meta name="description" content="Install Tuis on your own server, back it up, use it on your phone and connect it to Claude.">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.svg">
   <link rel="stylesheet" href="/style.css">
@@ -32,13 +32,13 @@
 
       <!-- Installation -->
       <h2 id="installation">Installation</h2>
-      <p>Tuis is distributed as a Docker image. The recommended way to run it is with Docker Compose.</p>
+      <p>Tuis runs as one Docker container. The server, the web app and your data all live there, so you need a computer at home with Docker and Docker Compose.</p>
 
       <h3 id="docker-compose">Docker Compose</h3>
       <p>Create a <code>docker-compose.yml</code> file:</p>
       <pre><code>services:
   tuis:
-    image: ghcr.io/3stacks/tuis:latest
+    image: ghcr.io/heuwels/tuis:latest
     container_name: tuis
     restart: unless-stopped
     ports:
@@ -46,7 +46,8 @@
     volumes:
       - tuis-data:/app/data
     environment:
-      - NODE_ENV=production
+      <span class="comment"># Your time zone. It decides which day is "today".</span>
+      - TZ=Australia/Sydney
 
 volumes:
   tuis-data:</code></pre>
@@ -54,64 +55,98 @@ volumes:
       <p>Then start it:</p>
       <pre><code>docker compose up -d</code></pre>
 
-      <p>Tuis will be available at <code>http://your-server:6969</code>. All data is stored in a SQLite database inside the <code>tuis-data</code> volume.</p>
+      <p>Open <code>http://your-server:6969</code> in a browser. By default, Tuis has no password. <a href="#password">Set one</a> if other people can reach your server.</p>
 
       <h3 id="demo-data">Demo data</h3>
-      <p>If you want to explore Tuis before entering your own data, you can seed it with demo data:</p>
-      <pre><code>docker exec tuis npm run seed:demo</code></pre>
+      <p>To look around before you enter your own data, add the sample data and restart Tuis:</p>
+      <pre><code>docker exec tuis bun run seed:demo
+docker restart tuis</code></pre>
+      <p>The sample data only fills areas that are empty. To remove it all and start fresh, run <code>docker compose down -v</code>, then <code>docker compose up -d</code>. This deletes <strong>everything</strong> in Tuis, including anything you added.</p>
 
       <h3 id="updating">Updating</h3>
-      <pre><code><span class="comment"># Pull the latest image</span>
+      <pre><code><span class="comment"># Get the latest version</span>
 docker compose pull
 
 <span class="comment"># Restart with the new version</span>
 docker compose up -d</code></pre>
-      <p>Your data is stored in a Docker volume and will persist across updates.</p>
+      <p>Your data stays in the Docker volume. Tuis also copies the database each time it starts, before it changes anything.</p>
 
-      <!-- Self-Hosting -->
+      <h3 id="old-image">Moving from the old image</h3>
+      <p>If your compose file says <code>ghcr.io/3stacks/tuis</code>, you're on an old version that no longer gets updates. <a href="#backups">Make a backup</a>, change the image to <code>ghcr.io/heuwels/tuis:latest</code>, and keep the same volume. Then update as usual. Your data works as it is.</p>
+
+      <!-- Self-hosting -->
       <h2 id="self-hosting">Self-hosting</h2>
 
       <div class="callout">
-        <p>Tuis is designed to run on your home network. Your household data (chores, meal plans, shopping lists, vendor details, financial quotes) stays on hardware you control. There are no cloud accounts, no telemetry, and no external dependencies.</p>
+        <p>Your household data stays on hardware you control. Tuis has no cloud account and no telemetry. It only contacts other services for features you turn on, such as Google Calendar, or when you ask it to, such as importing a recipe from a website.</p>
       </div>
 
-      <h3 id="network-access">Network access</h3>
-      <p>Tuis is designed to be accessed via a WireGuard VPN. We use <a href="https://tailscale.com">Tailscale</a>, which takes about five minutes to set up and gives every device on your tailnet a stable IP. This means your data never leaves your network. No cloud accounts, no subscriptions, no data harvesting.</p>
-      <p>With Tailscale, you can access Tuis from your phone at the shops, from work, or from anywhere, without exposing any ports to the public internet.</p>
+      <h3 id="network-access">Access away from home</h3>
+      <p>Use a VPN to reach Tuis when you're out, so you don't have to open it to the internet. <a href="https://tailscale.com">Tailscale</a> is a good choice. Install it on your server and your phone, then open Tuis at the server's Tailscale address.</p>
 
-      <h3 id="reverse-proxy">Reverse proxy (HTTPS)</h3>
-      <p>If you want HTTPS within your network (recommended), put Tuis behind a reverse proxy. <a href="https://caddyserver.com">Caddy</a> handles automatic TLS with minimal configuration:</p>
-      <pre><code>chores.home.yourdomain.com {
+      <h3 id="password">Password</h3>
+      <p>Without a password, anyone on your network has full access. To set one, add it to the <code>environment</code> section of your compose file:</p>
+      <pre><code>- TUIS_PASSWORD=choose-a-long-password</code></pre>
+      <p>Everyone in the household signs in with the same password, and stays signed in for 30 days. Phone apps and scripts use their own tokens. Always set a password before you make Tuis available on the internet.</p>
+
+      <h3 id="reverse-proxy">HTTPS</h3>
+      <p>For HTTPS, put Tuis behind a reverse proxy such as <a href="https://caddyserver.com">Caddy</a>. If Caddy runs in the same Docker network, this is enough to send traffic to Tuis:</p>
+      <pre><code>tuis.home.yourdomain.com {
     reverse_proxy tuis:3000
 }</code></pre>
-      <p>Caddy will automatically provision and renew certificates. Pair this with a local DNS entry (e.g. via Pi-hole or your router) pointing <code>chores.home.yourdomain.com</code> to your server's IP.</p>
+      <p>Point that name at your server in your DNS. If the server can't be reached from the internet, Caddy needs the <a href="https://caddyserver.com/docs/automatic-https#dns-challenge">DNS challenge</a> to get a certificate.</p>
 
       <h3 id="backups">Backups</h3>
-      <p>Tuis stores everything in a single SQLite database inside the Docker volume. To back it up:</p>
-      <pre><code><span class="comment"># Copy the database out of the volume</span>
-docker cp tuis:/app/data/chore-calendar.db ./backup-$(date +%Y%m%d).db</code></pre>
-      <p>Or mount the volume to a host path and include it in your regular backup routine (rsync, borg, restic, etc.).</p>
+      <p>Everything is in the <code>/app/data</code> folder: the database, your photos and your documents. Stop Tuis while you copy it, so the copy is complete:</p>
+      <pre><code>docker stop tuis
+docker cp tuis:/app/data ./tuis-backup-$(date +%Y%m%d)
+docker start tuis</code></pre>
+      <p>Keep a copy on another device. The database copies that Tuis makes are in <code>/app/data/backups</code>, on the same disk, and they don't include photos or documents. Tuis keeps the 10 newest.</p>
 
-      <!-- iOS Companion -->
-      <h2 id="ios-companion">iOS companion app</h2>
-      <p>Tuis has a native iOS companion app for quick access to shopping lists and meal planning on the go. It connects directly to your Tuis server over your local network or VPN.</p>
-
-      <p>Current features:</p>
+      <!-- Phones -->
+      <h2 id="phones">On your phone</h2>
+      <p>The quickest way is your phone's browser. Open the address of your server, and Tuis fits the screen.</p>
+      <p>Tuis is also an app for iPhone and Android. For now, you build it yourself from the <a href="https://github.com/heuwels/tuis/tree/master/apps/mobile">source code</a>. The app adds:</p>
       <ul>
-        <li>Shopping lists with add, check-off, and swipe-to-delete</li>
-        <li>Weekly meal planner with recipe picker and servings scaling</li>
-        <li>Aggregated weekly ingredients with "add missing to shopping list"</li>
-        <li>Ingredient scaling with smart formatting</li>
+        <li>Reminders for chores, meal prep, rego, insurance and warranties</li>
+        <li>Fill-ups read from photos of the odometer and the pump</li>
+        <li>A quick refuel widget for the home screen</li>
+      </ul>
+      <p>With no reception, the app keeps your shopping changes and fill-ups on the phone, and sends them when it reaches your server again.</p>
+
+      <h3 id="pairing">Pair the app with your server</h3>
+      <ol>
+        <li>On a computer, open Tuis and go to <strong>Settings</strong>.</li>
+        <li>Under <strong>Pair a device</strong>, select <strong>Show a pairing code</strong>.</li>
+        <li>In the app, scan the code.</li>
+      </ol>
+      <p>Each code works once, for 10 minutes. If you can't scan it, type the server address and the code instead.</p>
+      <p>The app remembers the address you pair with. To use it away from home, pair while the computer has Tuis open at its Tailscale address.</p>
+
+      <!-- Claude -->
+      <h2 id="claude">Use Tuis with Claude</h2>
+      <p>Tuis has an MCP server, so an AI assistant such as Claude can read and update your household. Connecting one is optional. What it reads from Tuis goes to that assistant's provider.</p>
+      <ol>
+        <li>In Tuis, go to <strong>Settings &gt; Access tokens</strong> and make a token. Choose only the areas the assistant needs.</li>
+        <li>In Claude Code, add the server with your own address and token:</li>
+      </ol>
+      <pre><code>claude mcp add --transport http tuis http://your-server:6969/api/mcp \
+  --header "Authorization: Bearer your-token"</code></pre>
+      <p>Then try one of these prompts:</p>
+      <ul>
+        <li><code>/mcp__tuis__plan-project</code> plans a job around the house, with materials, costs, steps and diagrams.</li>
+        <li><code>/mcp__tuis__draw-site</code> draws your block and house to scale from a photo taken from above.</li>
       </ul>
 
-      <p>Planned features include location-aware shopping notifications, Apple Watch companion, Siri Shortcuts, and home screen widgets.</p>
-
-      <p>Source code: <a href="https://github.com/3stacks/tuis-ios">github.com/3stacks/tuis-ios</a></p>
+      <h3 id="cli">Command line</h3>
+      <p>For scripts, there's a <a href="https://github.com/heuwels/tuis/tree/master/cli">command-line tool</a> that uses the same tokens.</p>
 
       <!-- Configuration -->
       <h2 id="configuration">Configuration</h2>
 
       <h3 id="environment-variables">Environment variables</h3>
+      <p>All of these are optional. Add them to the <code>environment</code> section of your compose file, then run <code>docker compose up -d</code>.</p>
+      <div class="table-scroll">
       <table class="env-table">
         <thead>
           <tr>
@@ -122,104 +157,108 @@ docker cp tuis:/app/data/chore-calendar.db ./backup-$(date +%Y%m%d).db</code></p
         </thead>
         <tbody>
           <tr>
-            <td><code>NODE_ENV</code></td>
-            <td><code>production</code></td>
-            <td>Set to <code>production</code> for deployed instances</td>
+            <td><code>TZ</code></td>
+            <td><code>Australia/Sydney</code></td>
+            <td>Your time zone, such as <code>Europe/London</code></td>
           </tr>
           <tr>
-            <td><code>WEB_PORT</code></td>
-            <td><code>6969</code></td>
-            <td>Host port mapping (the container always listens on 3000)</td>
+            <td><code>TUIS_PASSWORD</code></td>
+            <td>None</td>
+            <td>The password for signing in. See <a href="#password">Password</a>.</td>
           </tr>
           <tr>
-            <td><code>NEXTAUTH_URL</code></td>
-            <td><code>http://localhost:3000</code></td>
-            <td>The URL where Tuis is accessible (used for auth callbacks)</td>
+            <td><code>TUIS_BACKUPS</code></td>
+            <td><code>10</code></td>
+            <td>How many database copies to keep. Set it to <code>0</code> for none.</td>
           </tr>
           <tr>
-            <td><code>NEXTAUTH_SECRET</code></td>
-            <td>&mdash;</td>
-            <td>A random secret for signing session tokens. Generate with <code>openssl rand -hex 32</code></td>
-          </tr>
-          <tr>
-            <td><code>ACTUAL_API_URL</code></td>
-            <td><code>http://localhost:3100</code></td>
-            <td>URL of your Actual Budget server (for budget integration)</td>
+            <td><code>MAX_UPLOAD_SIZE_MB</code></td>
+            <td><code>50</code></td>
+            <td>The largest photo or document you can add, in MB</td>
           </tr>
           <tr>
             <td><code>GOOGLE_CLIENT_ID</code></td>
-            <td>&mdash;</td>
-            <td>Optional. Google OAuth client ID for Google Calendar sync</td>
+            <td>None</td>
+            <td>For <a href="#google-calendar">Google Calendar</a></td>
           </tr>
           <tr>
             <td><code>GOOGLE_CLIENT_SECRET</code></td>
-            <td>&mdash;</td>
-            <td>Optional. Google OAuth client secret for Google Calendar sync</td>
+            <td>None</td>
+            <td>For <a href="#google-calendar">Google Calendar</a></td>
+          </tr>
+          <tr>
+            <td><code>NEXTAUTH_URL</code></td>
+            <td>None</td>
+            <td>The address you open Tuis at. Google Calendar uses it to return you to Tuis.</td>
+          </tr>
+          <tr>
+            <td><code>TMDB_API_KEY</code></td>
+            <td>None</td>
+            <td>For <a href="#films">film and show details</a></td>
+          </tr>
+          <tr>
+            <td><code>ACTUAL_API_URL</code></td>
+            <td>None</td>
+            <td>For <a href="#actual-budget">Actual Budget</a></td>
+          </tr>
+          <tr>
+            <td><code>TUIS_ALLOWED_ORIGINS</code></td>
+            <td>None</td>
+            <td>Other web addresses that can use the API, separated by commas</td>
+          </tr>
+          <tr>
+            <td><code>SENTRY_DSN</code></td>
+            <td>None</td>
+            <td>Sends server errors to your own Sentry or GlitchTip project</td>
           </tr>
         </tbody>
       </table>
-
-      <h3 id="google-calendar">Google Calendar sync</h3>
-      <p>The Google credentials are only needed if you want to sync chore due dates with Google Calendar. Without them, Tuis works fully standalone. You just won't get calendar integration.</p>
-      <p>To enable it, create a Google OAuth 2.0 client in the <a href="https://console.cloud.google.com/apis/credentials">Google Cloud Console</a> and set the <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> environment variables.</p>
-
-      <div class="callout">
-        <p><strong>Roadmap:</strong> Support for syncing to other calendar providers (CalDAV, Outlook) is planned.</p>
       </div>
 
-      <h3 id="actual-budget">Actual Budget integration</h3>
-      <p>Tuis integrates with <a href="https://actualbudget.org">Actual Budget</a> to display your home maintenance budget alongside vendor quotes. This helps you make informed decisions about home repairs and improvements.</p>
-      <p>Actual Budget doesn't expose its data externally by default. To bridge this gap, you'll need a lightweight API harness like <a href="https://github.com/3stacks/actual-widget-api">actual-widget-api</a> which makes your Actual data available over HTTP for Tuis to consume.</p>
-      <p>To enable it, set <code>ACTUAL_API_URL</code> to the URL of your API harness. If you run both on the same Docker network, you can use the container name:</p>
-      <pre><code>environment:
-  - ACTUAL_API_URL=http://actual-widget-api:3100</code></pre>
+      <h3 id="google-calendar">Google Calendar</h3>
+      <p>Connect Google Calendar to see your chores there.</p>
+      <ol>
+        <li>In the <a href="https://console.cloud.google.com/apis/credentials">Google Cloud console</a>, turn on the Google Calendar API and create an OAuth client for a web application.</li>
+        <li>Add this redirect address to the client: <code>https://your-tuis-address/api/auth/callback/google</code></li>
+        <li>Set <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> and <code>NEXTAUTH_URL</code>.</li>
+        <li>In Tuis, go to <strong>Settings &gt; Google Calendar</strong> and connect your account.</li>
+      </ol>
 
-      <div class="callout">
-        <p><strong>Roadmap:</strong> Support for other budgeting tools (PocketSmith, YNAB) is a stretch goal.</p>
-      </div>
+      <h3 id="calendar-feed">Other calendars</h3>
+      <p>For any calendar app that can subscribe to a link, go to <strong>Settings &gt; Calendar feed</strong> and copy the link. The feed has your meals, prep steps, chores and house dates for the next 60 days. It needs no Google account.</p>
 
-      <h3 id="full-compose">Full Docker Compose example</h3>
-      <p>Here's a complete example with all optional environment variables:</p>
-      <pre><code>services:
-  tuis:
-    image: ghcr.io/3stacks/tuis:${TUIS_VERSION:-latest}
-    container_name: tuis
-    restart: unless-stopped
-    ports:
-      - "${WEB_PORT:-6969}:3000"
-    volumes:
-      - tuis-data:/app/data
-    environment:
-      - NODE_ENV=production
-      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
-      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
-      - ACTUAL_API_URL=${ACTUAL_API_URL:-http://localhost:3100}
-      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
-      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      <h3 id="films">Film and show details</h3>
+      <p>Activities can show posters and details for films and shows. Get a free API key from <a href="https://www.themoviedb.org">TMDB</a> and set <code>TMDB_API_KEY</code>. Tuis then sends the titles you search for to TMDB.</p>
+      <p>Tuis uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
 
-volumes:
-  tuis-data:</code></pre>
+      <h3 id="actual-budget">Actual Budget</h3>
+      <p>Tuis can show your <a href="https://actualbudget.org">Actual Budget</a> balance next to your quotes. It reads the category named <strong>Home Maintenance</strong>.</p>
+      <p>Actual Budget needs a small helper, <a href="https://github.com/3stacks/actual-widget-api">actual-widget-api</a>, to share that balance. Set <code>ACTUAL_API_URL</code> to the helper's address. If both run in the same Docker network, use the container name:</p>
+      <pre><code>- ACTUAL_API_URL=http://actual-widget-api:3100</code></pre>
+
+      <h3 id="full-compose">Full Docker Compose file</h3>
+      <p>The Tuis repo has a <a href="https://github.com/heuwels/tuis/blob/master/deploy/docker-compose.yml">compose file with every common setting</a>. It reads the values from a <code>.env</code> file in the same folder.</p>
 
       <!-- Roadmap -->
       <h2 id="roadmap">Roadmap</h2>
-      <p>Planned features and integrations:</p>
+      <p>Some of the ideas for later:</p>
       <ul>
-        <li><strong>Vehicle management</strong>: track cars, service history, fuel logs, registration, and insurance renewals</li>
-        <li><strong>MCP server</strong>: expose Tuis data via the Model Context Protocol so AI assistants and LLMs can read and manage your household</li>
-        <li><strong>CLI</strong>: command-line interface for scripting and LLM tool-use integration</li>
-        <li><strong>Calendar sync</strong>: CalDAV and Outlook support (currently Google Calendar only)</li>
-        <li><strong>Budget integrations</strong>: PocketSmith, YNAB, and other budgeting tools alongside Actual Budget</li>
+        <li>A choice of units, such as miles and gallons</li>
+        <li>Shopping lists sorted by aisle</li>
+        <li>Backup and restore from inside the app</li>
+        <li>More languages</li>
+        <li>More calendar and budgeting apps</li>
       </ul>
+      <p>See the <a href="https://github.com/heuwels/tuis/issues">open issues on GitHub</a>, or add your own.</p>
 
-      <!-- Tech Stack -->
+      <!-- Tech stack -->
       <h2 id="tech-stack">Tech stack</h2>
       <ul>
-        <li><strong>Framework:</strong> Next.js 16 with React 19</li>
+        <li><strong>Server:</strong> Bun</li>
         <li><strong>Database:</strong> SQLite with Drizzle ORM</li>
-        <li><strong>UI:</strong> Tailwind CSS + Radix UI (shadcn/ui)</li>
-        <li><strong>Testing:</strong> Vitest (unit) + Playwright (e2e)</li>
-        <li><strong>Container:</strong> Docker (single image, single volume)</li>
-        <li><strong>iOS:</strong> Native SwiftUI app (<a href="https://github.com/3stacks/tuis-ios">tuis-ios</a>)</li>
+        <li><strong>App:</strong> Expo and React Native, for the web, iPhone and Android</li>
+        <li><strong>Testing:</strong> Vitest and Playwright</li>
+        <li><strong>License:</strong> <a href="https://github.com/heuwels/tuis/blob/master/LICENSE">AGPLv3</a></li>
       </ul>
 
     </main>
@@ -230,16 +269,23 @@ volumes:
       <a href="#docker-compose">Docker Compose</a>
       <a href="#demo-data">Demo data</a>
       <a href="#updating">Updating</a>
+      <a href="#old-image">Moving from the old image</a>
       <a href="#self-hosting">Self-hosting</a>
-      <a href="#network-access">Network access</a>
-      <a href="#reverse-proxy">Reverse proxy</a>
+      <a href="#network-access">Access away from home</a>
+      <a href="#password">Password</a>
+      <a href="#reverse-proxy">HTTPS</a>
       <a href="#backups">Backups</a>
-      <a href="#ios-companion">iOS companion</a>
+      <a href="#phones">On your phone</a>
+      <a href="#pairing">Pair the app with your server</a>
+      <a href="#claude">Use Tuis with Claude</a>
+      <a href="#cli">Command line</a>
       <a href="#configuration">Configuration</a>
       <a href="#environment-variables">Environment variables</a>
       <a href="#google-calendar">Google Calendar</a>
+      <a href="#calendar-feed">Other calendars</a>
+      <a href="#films">Film and show details</a>
       <a href="#actual-budget">Actual Budget</a>
-      <a href="#full-compose">Full compose example</a>
+      <a href="#full-compose">Full Docker Compose file</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#tech-stack">Tech stack</a>
     </nav>
@@ -252,9 +298,7 @@ volumes:
     <nav class="footer-nav">
       <a href="/">Home</a>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/3stacks/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/3stacks/tuis-ios" target="_blank" rel="noopener noreferrer">iOS Companion</a>
+      <a href="https://github.com/heuwels/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
       <a href="https://github.com/sponsors/heuwels" target="_blank" rel="noopener noreferrer">Sponsor</a>
     </nav>
