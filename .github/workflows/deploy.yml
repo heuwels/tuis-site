@@ -19,4 +19,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: npm
-          command: pages deploy . --project-name=tuis-site
+          # The production branch of the Cloudflare project is "main", not "master".
+          command: pages deploy . --project-name=tuis-site --branch=main
