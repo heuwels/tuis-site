@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tuis | your home, your data</title>
-  <meta name="description" content="Self-hosted household management that stays on your network. Chores, meals, shopping, recipes, appliances, vendors, quotes, and budgeting. All in one place, all under your control.">
+  <meta name="description" content="Self-hosted household management that stays on your network. Chores, meals, shopping, projects, vehicles, appliances and finances. All in one place, all under your control.">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/logo.svg">
   <link rel="stylesheet" href="/style.css">
@@ -33,7 +33,7 @@
       <span class="hero-nav__sep" aria-hidden="true">&middot;</span>
       <a href="#screenshots">Screenshots</a>
       <span class="hero-nav__sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/3stacks/tuis" class="github-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/heuwels/tuis" class="github-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
     </nav>
@@ -44,10 +44,10 @@
           <span class="mockup-dot"></span>
           <span class="mockup-dot"></span>
         </div>
-        <img src="/screenshots/01-dashboard.png" alt="Tuis dashboard on desktop" loading="eager">
+        <img src="/screenshots/01-dashboard.png" alt="The Tuis home screen on a computer" loading="eager">
       </div>
       <div class="mockup-phone">
-        <img src="/screenshots/01-dashboard-mobile.png" alt="Tuis dashboard on mobile" loading="eager">
+        <img src="/screenshots/01-dashboard-mobile.png" alt="The Tuis home screen on a phone" loading="eager">
       </div>
     </div>
   </div>
@@ -57,7 +57,7 @@
 <section class="pitch">
   <div class="container">
     <p class="pitch-intro">
-      <strong>Tuis</strong> is Afrikaans for <em>"at home"</em>, and that's exactly where your data belongs. A self-hosted household management app built with Next.js and SQLite. No cloud accounts, no subscriptions, no data harvesting. Just a single container on your home network that handles everything a household needs.
+      <strong>Tuis</strong> is Afrikaans for <em>"at home"</em>, and that's exactly where your data belongs. A self-hosted household management app for your computer and your phone. No cloud accounts, no subscriptions, no data harvesting. Just a single container on your home network that handles everything a household needs.
     </p>
   </div>
 </section>
@@ -72,47 +72,62 @@
       <div class="feature">
         <div class="feature-icon">&#x2611;</div>
         <h3>Chores</h3>
-        <p>Recurring tasks with area/frequency filters, status grouping, completion tracking, and snooze. Never argue about who cleaned the bathroom last.</p>
+        <p>Recurring jobs grouped by when they’re due. Mark them done, snooze them, and see who did what.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">&#x1F372;</div>
-        <h3>Meal Planning</h3>
-        <p>Weekly meal planner with recipe picker, custom meals, servings multiplier, and ingredient aggregation for shopping lists.</p>
+        <h3>Meals</h3>
+        <p>Plan the week, scale the servings, and add the ingredients to a shopping list in one go.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">&#x1F6D2;</div>
-        <h3>Shopping Lists</h3>
-        <p>Multiple colour-coded lists with items, quantities, check-off, autocomplete, and one-tap "add missing ingredients" from meals.</p>
+        <h3>Shopping</h3>
+        <p>Colour-coded lists that keep working when the supermarket has no signal, then sync when you’re back.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">&#x1F4D6;</div>
         <h3>Recipes</h3>
-        <p>Structured recipe library with ingredients (amount, unit, section), prep/cook times, and automatic scaling.</p>
+        <p>Ingredients in sections, scaling, prep reminders and a cook mode that shows one step at a time.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">&#x1F3E0;</div>
-        <h3>Appliances</h3>
-        <p>Track brand, model, warranty dates, linked chores, and service history. Know when things were last serviced.</p>
+        <div class="feature-icon">&#x1F528;</div>
+        <h3>Projects</h3>
+        <p>Plan a job with Claude: materials, steps, diagrams and costs. See every project on one timeline.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">&#x1F527;</div>
-        <h3>Vendors &amp; Quotes</h3>
-        <p>Manage service providers with ratings and job history. Compare quotes with labour/materials breakdown side by side.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F4B0;</div>
-        <h3>Budgeting</h3>
-        <p>Integrates with Actual Budget for home maintenance spend tracking. See your budget alongside vendor quotes.</p>
+        <div class="feature-icon">&#x1F5FA;</div>
+        <h3>Site plan &amp; inventory</h3>
+        <p>A scale drawing of your block and house, and a list of what you own and where it’s kept.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">&#x1F697;</div>
         <h3>Vehicles</h3>
-        <p>Full vehicle management: service history, fuel economy tracking with charts, service interval reminders, cost-of-ownership breakdown, registration, insurance, and warranty tracking.</p>
+        <p>Rego, insurance, services and fuel economy. Record a fill-up at the pump with two photos.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#x1F3E0;</div>
+        <h3>Appliances</h3>
+        <p>Warranties, manuals and receipts, linked chores and service history for each appliance.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#x1F527;</div>
+        <h3>Vendors &amp; quotes</h3>
+        <p>Your trades and their past jobs, with quotes shown next to your Actual Budget maintenance balance.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#x1F4B0;</div>
+        <h3>Finance</h3>
+        <p>Bills, insurance and subscriptions with their price history, plus property equity and one-off expenses.</p>
       </div>
       <div class="feature">
         <div class="feature-icon">&#x1F4CA;</div>
-        <h3>Stats &amp; Insights</h3>
-        <p>Task completion analytics with trends, area breakdown, and household contribution tracking.</p>
+        <h3>Stats</h3>
+        <p>Charts for home equity, repayments, recurring costs, fuel and household spending.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">&#x2764;&#xFE0F;</div>
+        <h3>Activities</h3>
+        <p>A shared list of places, restaurants, films and dishes to try together.</p>
       </div>
     </div>
   </div>
@@ -139,7 +154,7 @@
       </div>
       <div class="principle">
         <h3>Simple backup</h3>
-        <p>One SQLite file, one Docker volume. Back it up however you like: rsync, borg, or just copy it to a USB drive.</p>
+        <p>One Docker volume holds it all: the database, photos and documents. Back it up however you like: rsync, borg, or just copy it to a USB drive.</p>
       </div>
     </div>
   </div>
@@ -151,39 +166,183 @@
 <section id="screenshots" class="screenshots">
   <div class="container container--wide">
     <h2>See it in <span class="accent">action</span></h2>
+    <p class="screenshots-intro">Select a picture to see it full size. Everything shown is sample data.</p>
+
+    <h3>Every day</h3>
+    <p class="screenshots-lead">What needs doing, what’s for dinner and what to buy.</p>
     <div class="screenshot-grid">
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/01-dashboard.png" alt="Tuis dashboard showing stats overview, tonight's meal, shopping progress, and task sections" loading="lazy">
-        <figcaption>Dashboard: stats overview, tonight's meal, shopping progress, and task sections</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/02-tasks.png" alt="Chores view with area and frequency filters, status grouping, completion and snooze" loading="lazy">
-        <figcaption>Chores: area/frequency filters, status grouping, completion and snooze</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/03-shopping.png" alt="Shopping lists with colour-coded lists, autocomplete, and check-off" loading="lazy">
-        <figcaption>Shopping lists: colour-coded lists with autocomplete and check-off</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/04-meals.png" alt="Weekly meal planner with recipe picker and servings scaling" loading="lazy">
-        <figcaption>Meal planner: weekly view with recipe picker and servings scaling</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/05-recipes.png" alt="Recipe library with structured ingredients, prep and cook times, and scaling" loading="lazy">
-        <figcaption>Recipe library: structured ingredients, prep/cook times, scaling</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/12-vehicles.png" alt="Vehicle management with service history, fuel tracking, and cost breakdown" loading="lazy">
-        <figcaption>Vehicles: service history, fuel economy, cost tracking</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/12-vehicle-fuel.png" alt="Vehicle fuel tracking with economy charts and monthly cost breakdown" loading="lazy">
-        <figcaption>Fuel tracking: economy trends, monthly costs, fill-up history</figcaption>
-      </figure>
-      <figure class="screenshot-card" onclick="zoomImage(this)">
-        <img src="/screenshots/08-quotes.png" alt="Quotes view with vendor comparison and labour materials breakdown" loading="lazy">
-        <figcaption>Quotes: vendor comparison with labour/materials breakdown</figcaption>
-      </figure>
+        <a class="screenshot-card" href="/screenshots/01-dashboard.png">
+          <img src="/screenshots/01-dashboard.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Home: what to do now, tonight’s meal, the shopping and bills coming up</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/01-dashboard-dark.png">
+          <img src="/screenshots/01-dashboard-dark.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Every screen comes in dark mode too</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/02-tasks.png">
+          <img src="/screenshots/02-tasks.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Chores: grouped by late, today, this week and later</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/03-shopping.png">
+          <img src="/screenshots/03-shopping.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Shopping: colour-coded lists with quantities</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/04-meals.png">
+          <img src="/screenshots/04-meals.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Meals: plan the week, then send the ingredients to a shopping list</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/05-recipes.png">
+          <img src="/screenshots/05-recipes.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Recipes: scale the servings and get reminders to prep</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/09-together.png">
+          <img src="/screenshots/09-together.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Activities: places, films, restaurants and dishes to try together</span>
+        </a>
+    </div>
+
+    <h3>Projects around the house</h3>
+    <p class="screenshots-lead">Plan a job with Claude, then track what it takes and what it costs.</p>
+    <div class="screenshot-grid">
+        <a class="screenshot-card" href="/screenshots/15-projects.png">
+          <img src="/screenshots/15-projects.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Projects: the plan, the budget and the questions still to answer</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/15-timeline.png">
+          <img src="/screenshots/15-timeline.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Timeline: which job waits for which, and when the money goes</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/15-project-materials.png">
+          <img class="screenshot-card__end" src="/screenshots/15-project-materials.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Materials: quantities, prices and suppliers</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/15-project-method.png">
+          <img class="screenshot-card__end" src="/screenshots/15-project-method.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Method: step by step, with diagrams</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/15-project-site.png">
+          <img class="screenshot-card__end" src="/screenshots/15-project-site.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">See what a project changes on your site plan</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/16-site.png">
+          <img src="/screenshots/16-site.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Site plan: your block and house, drawn to scale</span>
+        </a>
+    </div>
+
+    <h3>The house</h3>
+    <p class="screenshots-lead">Everything you own, and who looks after it.</p>
+    <div class="screenshot-grid">
+        <a class="screenshot-card" href="/screenshots/12-vehicles-full.png">
+          <img src="/screenshots/12-vehicles.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Vehicles: rego, insurance, services, fuel and running costs</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/06-appliances.png">
+          <img src="/screenshots/06-appliances.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Appliances: warranties, documents and service history</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/17-inventory.png">
+          <img src="/screenshots/17-inventory.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Inventory: your tools and gear, and where they’re kept</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/07-vendors.png">
+          <img src="/screenshots/07-vendors.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Vendors: your trades, with ratings and past jobs</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/08-quotes.png">
+          <img src="/screenshots/08-quotes.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Quotes: labour and materials, next to your maintenance budget</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/11-settings.png">
+          <img src="/screenshots/11-settings.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Settings: people, devices, calendars and reminders</span>
+        </a>
+    </div>
+
+    <h3>Money and stats</h3>
+    <p class="screenshots-lead">See what the house costs, and where it’s heading.</p>
+    <div class="screenshot-grid">
+        <a class="screenshot-card" href="/screenshots/10-stats-full.png">
+          <img src="/screenshots/10-stats.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Stats: every chart in one place</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/13-finance.png">
+          <img src="/screenshots/13-finance.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Finance: recurring costs, property and expenses</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/13-recurring.png">
+          <img src="/screenshots/13-recurring.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Recurring costs: what to put aside each month</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/13-recurring-cost.png">
+          <img src="/screenshots/13-recurring-cost.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Price history: spot the renewals that creep up</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/13-property.png">
+          <img src="/screenshots/13-property.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Property: equity, home value, loan and repayments</span>
+        </a>
+        <a class="screenshot-card" href="/screenshots/13-expenses.png">
+          <img src="/screenshots/13-expenses.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Expenses: one-off costs by month and category</span>
+        </a>
+    </div>
+
+    <h3>On your phone</h3>
+    <p class="screenshots-lead">Use Tuis in your phone’s browser, or build the iPhone and Android app yourself.</p>
+    <div class="phone-grid">
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/01-dashboard-mobile.png">
+          <img src="/screenshots/01-dashboard-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Home</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/02-tasks-mobile.png">
+          <img src="/screenshots/02-tasks-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Chores</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/03-shopping-mobile.png">
+          <img src="/screenshots/03-shopping-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Shopping</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/03-shopping-offline-mobile.png">
+          <img src="/screenshots/03-shopping-offline-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Shopping with no signal</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/04-meals-mobile.png">
+          <img src="/screenshots/04-meals-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Meals</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/05-cook-mobile.png">
+          <img src="/screenshots/05-cook-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Cook mode</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/12-refuel-mobile.png">
+          <img src="/screenshots/12-refuel-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Quick refuel</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/12-vehicles-mobile.png">
+          <img src="/screenshots/12-vehicles-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Vehicles</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/15-timeline-mobile.png">
+          <img src="/screenshots/15-timeline-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Project timeline</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/10-stats-mobile.png">
+          <img src="/screenshots/10-stats-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Stats</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/08-quotes-mobile.png">
+          <img src="/screenshots/08-quotes-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Quotes</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/09-together-mobile.png">
+          <img src="/screenshots/09-together-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Activities</span>
+        </a>
+        <a class="screenshot-card screenshot-card--phone" href="/screenshots/14-more-mobile.png">
+          <img src="/screenshots/14-more-mobile.png" alt="" loading="lazy">
+          <span class="screenshot-card__caption">Everything else</span>
+        </a>
     </div>
   </div>
 </section>
@@ -198,7 +357,7 @@
 mkdir tuis && cd tuis
 
 <span class="comment"># Download the compose file</span>
-curl -O https://raw.githubusercontent.com/3stacks/tuis/main/deploy/docker-compose.yml
+curl -O https://raw.githubusercontent.com/heuwels/tuis/master/deploy/docker-compose.yml
 
 <span class="comment"># Start it up</span>
 docker compose up -d</code></pre>
@@ -213,9 +372,9 @@ docker compose up -d</code></pre>
     <nav class="footer-nav">
       <a href="/docs/">Docs</a>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/3stacks/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/heuwels/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/3stacks/tuis-ios" target="_blank" rel="noopener noreferrer">iOS Companion</a>
+      <a href="https://github.com/heuwels/tuis-ios" target="_blank" rel="noopener noreferrer">iOS Companion</a>
       <span class="footer-sep" aria-hidden="true">&middot;</span>
       <a href="https://github.com/sponsors/heuwels" target="_blank" rel="noopener noreferrer">Sponsor</a>
     </nav>
@@ -237,22 +396,30 @@ docker compose up -d</code></pre>
     localStorage.setItem('theme', next);
   }
 
-  function zoomImage(figure) {
-    var img = figure.querySelector('img');
-    if (!img) return;
-    var overlay = document.createElement('div');
-    overlay.className = 'zoom-overlay';
-    var clone = document.createElement('img');
-    clone.src = img.src;
-    clone.alt = img.alt;
-    overlay.appendChild(clone);
-    document.body.appendChild(overlay);
-    requestAnimationFrame(function () { overlay.classList.add('zoom-overlay--active'); });
-    overlay.addEventListener('click', function () {
-      overlay.classList.remove('zoom-overlay--active');
-      overlay.addEventListener('transitionend', function () { overlay.remove(); });
+  // Open a screenshot over the page. Without JavaScript, the link opens the image.
+  document.querySelectorAll('.screenshot-card').forEach(function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      var dialog = document.createElement('dialog');
+      dialog.className = 'zoom';
+      dialog.setAttribute('aria-label', card.textContent.trim());
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'zoom__close';
+      close.setAttribute('aria-label', 'Close');
+      close.textContent = '\u00d7';
+      var img = document.createElement('img');
+      img.src = card.href;
+      img.alt = card.textContent.trim();
+      if (card.classList.contains('screenshot-card--phone')) img.className = 'zoom__phone';
+      dialog.append(close, img);
+      dialog.addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('close', function () { dialog.remove(); });
+      document.body.appendChild(dialog);
+      dialog.showModal();
     });
-  }
+  });
 </script>
 
 </body>

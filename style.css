@@ -392,17 +392,38 @@ img {
 .screenshots h2 {
   font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
 }
 
+.screenshots h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 3rem;
+}
+
+.screenshots-intro,
+.screenshots-lead {
+  color: var(--text-muted);
+}
+
+.screenshots-lead {
+  margin-bottom: 1.25rem;
+}
 
 .screenshot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 1.25rem;
 }
 
 .screenshot-card {
+  display: block;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -410,27 +431,43 @@ img {
   cursor: zoom-in;
 }
 
+.screenshot-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.screenshot-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Some pictures are a full page long. The card shows the top. */
 .screenshot-card img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1280 / 860;
   object-fit: cover;
+  object-position: top;
   background: var(--bg-alt);
 }
 
-.screenshot-card .placeholder {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--bg-alt);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+/* These pictures share the same top. The card shows the part that differs. */
+.screenshot-card .screenshot-card__end {
+  object-position: bottom;
 }
 
-.screenshot-card figcaption {
+.screenshot-card--phone {
+  border-radius: 14px;
+}
+
+.screenshot-card--phone img {
+  aspect-ratio: 780 / 1688;
+}
+
+.screenshot-card__caption {
+  display: block;
   padding: 0.75rem 1rem;
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -716,33 +753,41 @@ footer {
   }
 }
 
-/* --- Zoom Overlay --- */
-.zoom-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
+/* --- Zoom --- */
+.zoom {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  padding: 2rem 1rem;
+  border: none;
   background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: auto;
   cursor: zoom-out;
-  opacity: 0;
-  transition: opacity 0.25s ease;
 }
 
-.zoom-overlay--active {
-  opacity: 1;
-}
-
-.zoom-overlay img {
-  max-width: 92vw;
-  max-height: 92vh;
+/* A long picture keeps its width, and the dialog scrolls. */
+.zoom img {
+  width: min(1280px, 100%);
+  margin: 0 auto;
   border-radius: 6px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-  transform: scale(0.95);
-  transition: transform 0.25s ease;
 }
 
-.zoom-overlay--active img {
-  transform: scale(1);
+.zoom .zoom__phone {
+  width: min(390px, 100%);
+}
+
+.zoom__close {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
