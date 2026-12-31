@@ -3,422 +3,305 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tuis | your home, your data</title>
+  <title>Tuis | Your home, in one place</title>
   <meta name="description" content="Self-hosted household management that stays on your network. Chores, meals, shopping, projects, vehicles, appliances and finances. All in one place, all under your control.">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.setAttribute('data-theme', 'light');
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
     })();
   </script>
 </head>
 <body>
 
-<!-- Hero -->
-<header class="hero">
-  <div class="container">
-    <img src="/logo.svg" alt="Tuis logo" class="hero-logo">
-    <h1>tuis</h1>
-    <p class="pronunciation">sounds like "tuyss"</p>
-    <p class="tagline">Your home, your data. Household management that stays on your network.</p>
-    <nav class="hero-nav">
-      <a href="/docs/" class="hero-nav__primary">Get Started</a>
-      <span class="hero-nav__sep" aria-hidden="true">&middot;</span>
-      <a href="#features">Features</a>
-      <span class="hero-nav__sep" aria-hidden="true">&middot;</span>
-      <a href="#screenshots">Screenshots</a>
-      <span class="hero-nav__sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/heuwels/tuis" class="github-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
+<header class="top">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="/"><svg viewBox="96 118 320 252" aria-hidden="true"><path fill="#f7f5f0" d="M256 118 410 241h-37v123H139V241h-37z"/><path fill="#b4532a" d="M230 364v-73a26 26 0 0 1 52 0v73z"/></svg>Tuis</a>
+      <a class="wide" href="#features">Look around</a>
+      <a class="wide" href="#own">Why self-host</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/heuwels/tuis">GitHub</a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
     </nav>
-    <div class="hero-mockup">
-      <div class="mockup-browser">
-        <div class="mockup-browser__bar">
-          <span class="mockup-dot"></span>
-          <span class="mockup-dot"></span>
-          <span class="mockup-dot"></span>
-        </div>
-        <img src="/screenshots/01-dashboard.png" alt="The Tuis home screen on a computer" loading="eager">
-      </div>
-      <div class="mockup-phone">
-        <img src="/screenshots/01-dashboard-mobile.png" alt="The Tuis home screen on a phone" loading="eager">
-      </div>
-    </div>
+    <div class="intro"><h1>Your home, in one place</h1><div><p>Tuis keeps the chores, the meals, the shopping and the records of your house together, on a server you own. It’s Afrikaans for “at home”. Say it like “tuyss”.</p><div class="acts"><a class="btn" href="/docs/">Get started</a><a class="btn alt" href="#features">Look around</a></div></div></div>
   </div>
+<svg class="house" viewBox="0 0 1500 790" role="group" aria-label="A house with the front wall removed. Choose a room to see what Tuis does there.">
+<g class="stars"><circle cx="150" cy="180" r="4"/><circle cx="290" cy="90" r="3"/><circle cx="420" cy="210" r="3"/><circle cx="210" cy="330" r="3"/><circle cx="1090" cy="120" r="4"/><circle cx="1210" cy="270" r="3"/><circle cx="1420" cy="90" r="4"/><circle cx="1380" cy="260" r="3"/></g><g class="sky-light"><circle class="sun" cx="1270" cy="150" r="54"/><circle class="moon-cut" cx="1246" cy="134" r="48"/></g>
+<path d="M0 640C190 560 330 600 480 640S1010 570 1190 610 1420 560 1500 590V790H0z" class="hill"/>
+<!-- gum tree -->
+<g><path d="M1392 742c4-90-8-150 8-250l14 2c-10 90 0 160 6 248z" fill="#efece5"/><path d="M1404 560l-54-60M1408 540l48-50" stroke="#efece5" stroke-width="9" fill="none"/><ellipse cx="1345" cy="470" rx="62" ry="44" fill="#8cc5a3"/><ellipse cx="1410" cy="420" rx="80" ry="58" fill="#79b592"/><ellipse cx="1464" cy="476" rx="56" ry="42" fill="#8cc5a3"/></g>
+<rect y="742" width="1500" height="48" class="ground"/>
+<!-- shed -->
+<g class="room" data-k="projects"><path d="M52 560 172 505 292 560v14H52z" fill="#b4532a"/><rect class="wall" x="68" y="574" width="208" height="168" fill="#f8e6dc"/>
+<path d="M88 690h168v10H88zM98 700h10v42H98zM236 700h10v42h-10z" fill="#7d5a3c"/><rect x="118" y="672" width="92" height="18" fill="#c99a63"/>
+<path d="M100 596h52v10h-52zM122 606h9v40h-9z" fill="#3d3a35"/><path d="M178 594l52 16-4 14-52-16z" fill="#8b8b86"/><rect x="172" y="590" width="18" height="24" rx="4" fill="#b4532a"/><path d="M206 640h42M206 652h42" stroke="#3d3a35" stroke-width="5"/>
+<g class="tag"><rect x="112" y="446" width="120" height="40" rx="10"/><text x="172" y="473">Projects</text></g></g>
+<!-- shell -->
+<path d="M750 14 1176 340v16h-56V742H380V356h-56v-16z" class="shell"/>
+<rect x="905" y="70" width="56" height="130" class="shell"/><rect x="897" y="60" width="72" height="18" fill="#b4532a"/>
+<!-- attic -->
+<g class="room" data-k="inventory"><path class="wall" d="M750 72 1096 336H404z" fill="#e2ede5"/>
+<path d="M750 72v264M640 156v180M860 156v180" stroke="#cfdfd4" stroke-width="8"/>
+<rect x="560" y="270" width="92" height="66" fill="#c99a63"/><path d="M598 270h16v66h-16z" fill="#e6c391"/><rect x="664" y="288" width="66" height="48" fill="#b98750"/><path d="M690 288h12v48h-12z" fill="#e6c391"/><rect x="576" y="222" width="62" height="48" fill="#b98750"/><path d="M601 222h12v48h-12z" fill="#e6c391"/>
+<rect x="800" y="238" width="128" height="86" fill="#fff" transform="rotate(-4 864 280)"/><g transform="rotate(-4 864 280)" fill="none" stroke="#2f5d46" stroke-width="4"><rect x="812" y="250" width="104" height="62" stroke-dasharray="8 5"/><path d="M828 262h46v36h-46zM850 262v36"/><circle cx="896" cy="294" r="9"/></g>
+<g class="tag"><rect x="625" y="118" width="250" height="40" rx="10"/><text x="750" y="145">Site plan and inventory</text></g></g>
+<!-- upstairs -->
+<g class="room" data-k="chores"><rect class="wall" x="396" y="352" width="224" height="182" fill="#cfe3da"/>
+<path d="M412 470h136v26a30 30 0 0 1-30 30h-76a30 30 0 0 1-30-30z" fill="#fff"/><rect x="404" y="462" width="152" height="12" rx="6" fill="#fff"/><path d="M424 462v-68h28v10" stroke="#3d3a35" stroke-width="6" fill="none"/><path d="M440 404h26l5 9h-36z" fill="#3d3a35"/>
+<circle cx="450" cy="456" r="9" fill="#fff"/><circle cx="470" cy="452" r="12" fill="#fff"/><circle cx="492" cy="456" r="9" fill="#fff"/>
+<path d="M590 380l-12 112" stroke="#7d5a3c" stroke-width="6"/><path d="M564 490h28l8 42h-44z" fill="#e8b85c"/>
+<g class="tag"><rect x="458" y="364" width="100" height="40" rx="10"/><text x="508" y="391">Chores</text></g></g>
+<g class="room" data-k="finance"><rect class="wall" x="634" y="352" width="222" height="182" fill="#f7ecd6"/>
+<rect x="660" y="466" width="168" height="10" fill="#7d5a3c"/><path d="M670 476h9v58h-9zM810 476h9v58h-9z" fill="#7d5a3c"/><rect x="706" y="414" width="76" height="48" rx="4" fill="#1c1a17"/><path d="M718 450v-12h8v12zM732 450v-22h8v22zM746 450v-16h8v16zM760 450v-28h8v28z" fill="#8cc5a3"/><path d="M738 462h12v5h-12z" fill="#1c1a17"/>
+<path d="M722 534v-34h44v34zM716 488h56v14h-56z" fill="#b4532a"/><rect x="790" y="450" width="28" height="16" fill="#fff"/><path d="M652 384h44v7h-44zM652 368h8v16h-8zM663 364h8v20h-8zM674 370h9v14h-9z" fill="#2f5d46"/>
+<g class="tag"><rect x="653" y="364" width="184" height="40" rx="10"/><text x="745" y="391">Finance and stats</text></g></g>
+<g class="room" data-k="activities"><rect class="wall" x="870" y="352" width="234" height="182" fill="#f8e6dc"/>
+<rect x="888" y="380" width="76" height="54" fill="#fff"/><path d="M894 428l20-28 14 16 10-10 20 22z" fill="#3d7559"/><circle cx="944" cy="394" r="6" fill="#e8b85c"/>
+<rect x="898" y="462" width="140" height="42" rx="14" fill="#2f5d46"/><rect x="886" y="478" width="24" height="46" rx="10" fill="#244a38"/><rect x="1026" y="478" width="24" height="46" rx="10" fill="#244a38"/><rect x="908" y="492" width="120" height="26" rx="6" fill="#3d7559"/><path d="M900 522h6v12h-6zM1030 522h6v12h-6z" fill="#1c1a17"/>
+<path d="M1076 534v-108" stroke="#3d3a35" stroke-width="5"/><path d="M1056 430l10-36h20l10 36z" fill="#e8b85c"/>
+<g class="tag"><rect x="925" y="364" width="124" height="40" rx="10"/><text x="987" y="391">Activities</text></g></g>
+<!-- downstairs -->
+<g class="room" data-k="meals"><rect class="wall" x="396" y="548" width="196" height="194" fill="#f7ecd6"/>
+<rect x="396" y="666" width="196" height="76" fill="#2f5d46"/><rect x="396" y="658" width="196" height="10" fill="#1c1a17"/><rect x="470" y="676" width="62" height="58" rx="4" fill="#1c1a17"/><rect x="478" y="692" width="46" height="32" fill="#e8b85c"/><path d="M430 676v58" stroke="#244a38" stroke-width="4"/>
+<path d="M474 626h56v26a6 6 0 0 1-6 6h-44a6 6 0 0 1-6-6z" fill="#b4532a"/><path d="M464 632h12M528 632h12M498 620h8" stroke="#3d3a35" stroke-width="6"/><path d="M490 610c-8-12 8-16 0-30M512 610c-8-12 8-16 0-30" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M408 644h34v14h-34z" fill="#fff"/><path d="M548 604h32v7h-32zM552 588h9v16h-9zM564 584h9v20h-9z" fill="#3d7559"/>
+<g class="tag"><rect x="398" y="560" width="192" height="40" rx="10"/><text x="494" y="587">Meals and recipes</text></g></g>
+<g class="room" data-k="shopping"><rect class="wall" x="606" y="548" width="92" height="194" fill="#e2ede5"/>
+<path d="M606 604h92v7h-92zM606 660h92v7h-92z" fill="#7d5a3c"/><path d="M616 578h16v26h-16zM638 584h14v20h-14z" fill="#b4532a"/><path d="M660 572h20v32h-20z" fill="#e8b85c"/><circle cx="626" cy="650" r="10" fill="#b4532a"/><circle cx="646" cy="650" r="10" fill="#e8b85c"/><path d="M664 628h22v32h-22z" fill="#2f5d46"/><path d="M620 690h54l6 52h-66z" fill="#c99a63"/><path d="M634 692c0-22 26-22 26 0" stroke="#7d5a3c" stroke-width="4" fill="none"/>
+<g class="tag"><rect x="592" y="560" width="120" height="40" rx="10"/><text x="652" y="587">Shopping</text></g></g>
+<g class="room" data-k="home"><rect class="wall" x="712" y="548" width="118" height="194" fill="#cfe3da"/><path d="M732 742V640a39 39 0 0 1 78 0v102z" fill="#b4532a"/><circle cx="796" cy="690" r="5" fill="#e8b85c"/>
+<g class="tag"><rect x="725" y="560" width="92" height="40" rx="10"/><text x="771" y="587">Home</text></g></g>
+<g class="room" data-k="appliances"><rect class="wall" x="844" y="548" width="260" height="194" fill="#cfe3da"/>
+<rect x="862" y="650" width="86" height="92" rx="6" fill="#fff"/><circle cx="905" cy="702" r="27" fill="#3d3a35"/><circle cx="905" cy="702" r="19" fill="#8cc5a3"/><circle cx="876" cy="663" r="4" fill="#b4532a"/><path d="M906 660h30v6h-30z" fill="#d8d3ca"/>
+<rect x="1010" y="590" width="78" height="152" rx="8" fill="#fff"/><path d="M1010 642h78" stroke="#d8d3ca" stroke-width="5"/><path d="M1022 610v22M1022 656v36" stroke="#3d3a35" stroke-width="6"/><rect x="1048" y="664" width="26" height="30" fill="#e8b85c"/>
+<rect x="960" y="700" width="40" height="42" rx="4" fill="#e6c391"/><path d="M960 704c10-18 30-18 40 0z" fill="#fff"/>
+<g class="tag"><rect x="905" y="560" width="138" height="40" rx="10"/><text x="974" y="587">Appliances</text></g></g>
+<!-- ladder -->
+<g class="room" data-k="vendors"><rect class="wall" x="318" y="392" width="60" height="350" style="fill:transparent"/><path d="M304 742 354 380M340 742 384 380" stroke="#e8b85c" stroke-width="8"/><path d="M309 706h37M314 668h38M319 630h38M325 592h36M330 554h36M335 516h35M340 478h35M345 440h34M350 408h32" stroke="#e8b85c" stroke-width="6"/>
+<g class="tag"><rect x="210" y="392" width="184" height="40" rx="10"/><text x="302" y="419">Vendors and quotes</text></g></g>
+<!-- garage -->
+<g class="room" data-k="vehicles"><path d="M1120 548h236v18h-236z" fill="#b4532a"/><path d="M1120 566h222v176h-222z" class="shell"/><rect class="wall" x="1134" y="580" width="194" height="162" fill="#f7ecd6"/>
+<path d="M1148 700c0-20 8-24 26-26l18-30c4-6 8-8 16-8h46c8 0 12 2 16 8l16 28c22 2 28 8 28 28v18h-166z" fill="#b4532a"/><path d="M1196 672l13-22h20v22zM1238 650h16l12 22h-28z" fill="#e2ede5"/><circle cx="1184" cy="722" r="19" fill="#1c1a17"/><circle cx="1280" cy="722" r="19" fill="#1c1a17"/><circle cx="1184" cy="722" r="8" fill="#d8d3ca"/><circle cx="1280" cy="722" r="8" fill="#d8d3ca"/>
+<g class="tag"><rect x="1172" y="592" width="118" height="40" rx="10"/><text x="1231" y="619">Vehicles</text></g></g>
+</svg>
 </header>
 
-<!-- Pitch -->
-<section class="pitch">
-  <div class="container">
-    <p class="pitch-intro">
-      <strong>Tuis</strong> is Afrikaans for <em>"at home"</em>, and that's exactly where your data belongs. A self-hosted household management app for your computer and your phone. No cloud accounts, no subscriptions, no data harvesting. Just a single container on your home network that handles everything a household needs.
-    </p>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Features -->
-<section id="features" class="pitch">
-  <div class="container">
-    <h2>What it <span class="accent">does</span></h2>
-    <div class="features-grid">
-      <div class="feature">
-        <div class="feature-icon">&#x2611;</div>
-        <h3>Chores</h3>
+<!-- Each room of the house is one article. site.js shows one at a time. Without JavaScript, they all show. -->
+<section class="look" id="features">
+  <div class="wrap" id="screenshots">
+    <nav class="tabs" aria-label="Rooms">
+      <a href="#home">Home</a>
+      <a href="#chores">Chores</a>
+      <a href="#meals">Meals and recipes</a>
+      <a href="#shopping">Shopping</a>
+      <a href="#projects">Projects</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#appliances">Appliances</a>
+      <a href="#finance">Finance and stats</a>
+      <a href="#activities">Activities</a>
+      <a href="#inventory">Site plan and inventory</a>
+      <a href="#vendors">Vendors and quotes</a>
+    </nav>
+    <article class="view" id="home">
+      <div class="view-text">
+        <h2>Home</h2>
+        <p>What to do now, tonight’s meal, the shopping and the bills coming up. It’s the first thing you see when you open Tuis.</p>
+        <div class="thumbs">
+          <a href="/screenshots/01-dashboard.png" class="" title="What to do now, tonight’s meal and bills coming up"><img src="/screenshots/01-dashboard.png" alt="What to do now, tonight’s meal and bills coming up" loading="lazy"></a>
+          <a href="/screenshots/01-dashboard-dark.png" class="" title="Every screen comes in dark mode too"><img src="/screenshots/01-dashboard-dark.png" alt="Every screen comes in dark mode too" loading="lazy"></a>
+          <a href="/screenshots/11-settings.png" class="" title="Settings: people, devices, calendars and reminders"><img src="/screenshots/11-settings.png" alt="Settings: people, devices, calendars and reminders" loading="lazy"></a>
+          <a href="/screenshots/01-dashboard-mobile.png" class="phone" title="Home on a phone"><img src="/screenshots/01-dashboard-mobile.png" alt="Home on a phone" loading="lazy"></a>
+          <a href="/screenshots/14-more-mobile.png" class="phone" title="Every area on a phone"><img src="/screenshots/14-more-mobile.png" alt="Every area on a phone" loading="lazy"></a>
+        </div>
+      </div>
+      <figure>
+        <a class="shot" href="/screenshots/01-dashboard.png"><img src="/screenshots/01-dashboard.png" alt="What to do now, tonight’s meal and bills coming up" loading="lazy"></a>
+        <figcaption>What to do now, tonight’s meal and bills coming up</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="chores">
+      <div class="view-text">
+        <h2>Chores</h2>
         <p>Recurring jobs grouped by when they’re due. Mark them done, snooze them, and see who did what.</p>
+        <div class="thumbs">
+          <a href="/screenshots/02-tasks.png" class="" title="Grouped by late, today, this week and later"><img src="/screenshots/02-tasks.png" alt="Grouped by late, today, this week and later" loading="lazy"></a>
+          <a href="/screenshots/02-tasks-mobile.png" class="phone" title="Chores on a phone"><img src="/screenshots/02-tasks-mobile.png" alt="Chores on a phone" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F372;</div>
-        <h3>Meals</h3>
-        <p>Plan the week, scale the servings, and add the ingredients to a shopping list in one go.</p>
+      <figure>
+        <a class="shot" href="/screenshots/02-tasks.png"><img src="/screenshots/02-tasks.png" alt="Grouped by late, today, this week and later" loading="lazy"></a>
+        <figcaption>Grouped by late, today, this week and later</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="meals">
+      <div class="view-text">
+        <h2>Meals and recipes</h2>
+        <p>Plan the week, scale the servings, and add the ingredients to a shopping list in one go. Cook mode shows one step at a time.</p>
+        <div class="thumbs">
+          <a href="/screenshots/04-meals.png" class="" title="The plan for the week"><img src="/screenshots/04-meals.png" alt="The plan for the week" loading="lazy"></a>
+          <a href="/screenshots/05-recipes.png" class="" title="Scale the servings and get reminders to prep"><img src="/screenshots/05-recipes.png" alt="Scale the servings and get reminders to prep" loading="lazy"></a>
+          <a href="/screenshots/04-meals-mobile.png" class="phone" title="The meal plan on a phone"><img src="/screenshots/04-meals-mobile.png" alt="The meal plan on a phone" loading="lazy"></a>
+          <a href="/screenshots/05-cook-mobile.png" class="phone" title="Cook mode, one step at a time"><img src="/screenshots/05-cook-mobile.png" alt="Cook mode, one step at a time" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F6D2;</div>
-        <h3>Shopping</h3>
+      <figure>
+        <a class="shot" href="/screenshots/04-meals.png"><img src="/screenshots/04-meals.png" alt="The plan for the week" loading="lazy"></a>
+        <figcaption>The plan for the week</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="shopping">
+      <div class="view-text">
+        <h2>Shopping</h2>
         <p>Colour-coded lists that keep working when the supermarket has no signal, then sync when you’re back.</p>
+        <div class="thumbs">
+          <a href="/screenshots/03-shopping.png" class="" title="Colour-coded lists with quantities"><img src="/screenshots/03-shopping.png" alt="Colour-coded lists with quantities" loading="lazy"></a>
+          <a href="/screenshots/03-shopping-mobile.png" class="phone" title="Shopping on a phone"><img src="/screenshots/03-shopping-mobile.png" alt="Shopping on a phone" loading="lazy"></a>
+          <a href="/screenshots/03-shopping-offline-mobile.png" class="phone" title="Shopping with no signal"><img src="/screenshots/03-shopping-offline-mobile.png" alt="Shopping with no signal" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F4D6;</div>
-        <h3>Recipes</h3>
-        <p>Ingredients in sections, scaling, prep reminders and a cook mode that shows one step at a time.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F528;</div>
-        <h3>Projects</h3>
+      <figure>
+        <a class="shot" href="/screenshots/03-shopping.png"><img src="/screenshots/03-shopping.png" alt="Colour-coded lists with quantities" loading="lazy"></a>
+        <figcaption>Colour-coded lists with quantities</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="projects">
+      <div class="view-text">
+        <h2>Projects</h2>
         <p>Plan a job with Claude: materials, steps, diagrams and costs. See every project on one timeline.</p>
+        <div class="thumbs">
+          <a href="/screenshots/15-projects.png" class="" title="The plan, the budget and the questions still to answer"><img src="/screenshots/15-projects.png" alt="The plan, the budget and the questions still to answer" loading="lazy"></a>
+          <a href="/screenshots/15-timeline.png" class="" title="Which job waits for which, and when the money goes"><img src="/screenshots/15-timeline.png" alt="Which job waits for which, and when the money goes" loading="lazy"></a>
+          <a href="/screenshots/15-project-materials.png" class="end" title="Materials: quantities, prices and suppliers"><img src="/screenshots/15-project-materials.png" alt="Materials: quantities, prices and suppliers" loading="lazy"></a>
+          <a href="/screenshots/15-project-method.png" class="end" title="Method: step by step, with diagrams"><img src="/screenshots/15-project-method.png" alt="Method: step by step, with diagrams" loading="lazy"></a>
+          <a href="/screenshots/15-project-site.png" class="end" title="What a project changes on your site plan"><img src="/screenshots/15-project-site.png" alt="What a project changes on your site plan" loading="lazy"></a>
+          <a href="/screenshots/15-timeline-mobile.png" class="phone" title="The timeline on a phone"><img src="/screenshots/15-timeline-mobile.png" alt="The timeline on a phone" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F5FA;</div>
-        <h3>Site plan &amp; inventory</h3>
-        <p>A scale drawing of your block and house, and a list of what you own and where it’s kept.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F697;</div>
-        <h3>Vehicles</h3>
+      <figure>
+        <a class="shot" href="/screenshots/15-projects.png"><img src="/screenshots/15-projects.png" alt="The plan, the budget and the questions still to answer" loading="lazy"></a>
+        <figcaption>The plan, the budget and the questions still to answer</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="vehicles">
+      <div class="view-text">
+        <h2>Vehicles</h2>
         <p>Rego, insurance, services and fuel economy. Record a fill-up at the pump with two photos.</p>
+        <div class="thumbs">
+          <a href="/screenshots/12-vehicles-full.png" class="" title="Rego, insurance, services, fuel and running costs"><img src="/screenshots/12-vehicles.png" alt="Rego, insurance, services, fuel and running costs" loading="lazy"></a>
+          <a href="/screenshots/12-vehicles-mobile.png" class="phone" title="A vehicle on a phone"><img src="/screenshots/12-vehicles-mobile.png" alt="A vehicle on a phone" loading="lazy"></a>
+          <a href="/screenshots/12-refuel-mobile.png" class="phone" title="Quick refuel at the pump"><img src="/screenshots/12-refuel-mobile.png" alt="Quick refuel at the pump" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F3E0;</div>
-        <h3>Appliances</h3>
+      <figure>
+        <a class="shot" href="/screenshots/12-vehicles-full.png"><img src="/screenshots/12-vehicles.png" alt="Rego, insurance, services, fuel and running costs" loading="lazy"></a>
+        <figcaption>Rego, insurance, services, fuel and running costs</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="appliances">
+      <div class="view-text">
+        <h2>Appliances</h2>
         <p>Warranties, manuals and receipts, linked chores and service history for each appliance.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F527;</div>
-        <h3>Vendors &amp; quotes</h3>
-        <p>Your trades and their past jobs, with quotes shown next to your Actual Budget maintenance balance.</p>
+      <figure>
+        <a class="shot" href="/screenshots/06-appliances.png"><img src="/screenshots/06-appliances.png" alt="Warranties, documents and service history" loading="lazy"></a>
+        <figcaption>Warranties, documents and service history</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="finance">
+      <div class="view-text">
+        <h2>Finance and stats</h2>
+        <p>Bills, insurance and subscriptions with their price history. Charts for home equity, fuel and household spending.</p>
+        <div class="thumbs">
+          <a href="/screenshots/10-stats-full.png" class="" title="Every chart in one place"><img src="/screenshots/10-stats.png" alt="Every chart in one place" loading="lazy"></a>
+          <a href="/screenshots/13-finance.png" class="" title="Recurring costs, property and expenses"><img src="/screenshots/13-finance.png" alt="Recurring costs, property and expenses" loading="lazy"></a>
+          <a href="/screenshots/13-recurring.png" class="" title="What to put aside each month"><img src="/screenshots/13-recurring.png" alt="What to put aside each month" loading="lazy"></a>
+          <a href="/screenshots/13-recurring-cost.png" class="" title="Price history: spot the renewals that creep up"><img src="/screenshots/13-recurring-cost.png" alt="Price history: spot the renewals that creep up" loading="lazy"></a>
+          <a href="/screenshots/13-property.png" class="" title="Equity, home value, loan and repayments"><img src="/screenshots/13-property.png" alt="Equity, home value, loan and repayments" loading="lazy"></a>
+          <a href="/screenshots/13-expenses.png" class="" title="One-off costs by month and category"><img src="/screenshots/13-expenses.png" alt="One-off costs by month and category" loading="lazy"></a>
+          <a href="/screenshots/10-stats-mobile.png" class="phone" title="Stats on a phone"><img src="/screenshots/10-stats-mobile.png" alt="Stats on a phone" loading="lazy"></a>
+        </div>
       </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F4B0;</div>
-        <h3>Finance</h3>
-        <p>Bills, insurance and subscriptions with their price history, plus property equity and one-off expenses.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">&#x1F4CA;</div>
-        <h3>Stats</h3>
-        <p>Charts for home equity, repayments, recurring costs, fuel and household spending.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">&#x2764;&#xFE0F;</div>
-        <h3>Activities</h3>
+      <figure>
+        <a class="shot" href="/screenshots/10-stats-full.png"><img src="/screenshots/10-stats.png" alt="Every chart in one place" loading="lazy"></a>
+        <figcaption>Every chart in one place</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="activities">
+      <div class="view-text">
+        <h2>Activities</h2>
         <p>A shared list of places, restaurants, films and dishes to try together.</p>
+        <div class="thumbs">
+          <a href="/screenshots/09-together.png" class="" title="Places, films, restaurants and dishes"><img src="/screenshots/09-together.png" alt="Places, films, restaurants and dishes" loading="lazy"></a>
+          <a href="/screenshots/09-together-mobile.png" class="phone" title="Activities on a phone"><img src="/screenshots/09-together-mobile.png" alt="Activities on a phone" loading="lazy"></a>
+        </div>
       </div>
-    </div>
+      <figure>
+        <a class="shot" href="/screenshots/09-together.png"><img src="/screenshots/09-together.png" alt="Places, films, restaurants and dishes" loading="lazy"></a>
+        <figcaption>Places, films, restaurants and dishes</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="inventory">
+      <div class="view-text">
+        <h2>Site plan and inventory</h2>
+        <p>A scale drawing of your block and house, and a list of what you own and where it’s kept.</p>
+        <div class="thumbs">
+          <a href="/screenshots/16-site.png" class="" title="Your block and house, drawn to scale"><img src="/screenshots/16-site.png" alt="Your block and house, drawn to scale" loading="lazy"></a>
+          <a href="/screenshots/17-inventory.png" class="" title="Your tools and gear, and where they’re kept"><img src="/screenshots/17-inventory.png" alt="Your tools and gear, and where they’re kept" loading="lazy"></a>
+        </div>
+      </div>
+      <figure>
+        <a class="shot" href="/screenshots/16-site.png"><img src="/screenshots/16-site.png" alt="Your block and house, drawn to scale" loading="lazy"></a>
+        <figcaption>Your block and house, drawn to scale</figcaption>
+      </figure>
+    </article>
+    <article class="view" id="vendors">
+      <div class="view-text">
+        <h2>Vendors and quotes</h2>
+        <p>Your trades and their past jobs, with quotes shown next to your Actual Budget maintenance balance.</p>
+        <div class="thumbs">
+          <a href="/screenshots/08-quotes.png" class="" title="Labour and materials, next to your maintenance budget"><img src="/screenshots/08-quotes.png" alt="Labour and materials, next to your maintenance budget" loading="lazy"></a>
+          <a href="/screenshots/07-vendors.png" class="" title="Your trades, with ratings and past jobs"><img src="/screenshots/07-vendors.png" alt="Your trades, with ratings and past jobs" loading="lazy"></a>
+          <a href="/screenshots/08-quotes-mobile.png" class="phone" title="Quotes on a phone"><img src="/screenshots/08-quotes-mobile.png" alt="Quotes on a phone" loading="lazy"></a>
+        </div>
+      </div>
+      <figure>
+        <a class="shot" href="/screenshots/08-quotes.png"><img src="/screenshots/08-quotes.png" alt="Labour and materials, next to your maintenance budget" loading="lazy"></a>
+        <figcaption>Labour and materials, next to your maintenance budget</figcaption>
+      </figure>
+    </article>
+    <p class="sample">Everything shown is sample data.</p>
   </div>
 </section>
 
-<hr class="section-rule">
+<section class="own" id="own"><div class="wrap">
+<svg viewBox="0 0 520 460" role="img" aria-label="A small server on a shelf at home, with a phone and a laptop connected to it"><rect width="520" height="460" rx="28" class="pad"/><path d="M260 34 492 214h-40v212H68V214H28z" class="card"/><rect x="96" y="352" width="328" height="12" fill="#7d5a3c"/><path d="M118 364h12v62h-12zM390 364h12v62h-12z" fill="#7d5a3c"/>
+<rect x="204" y="284" width="112" height="68" rx="10" fill="#2f5d46"/><circle cx="224" cy="336" r="5" fill="#e8b85c"/><circle cx="240" cy="336" r="5" fill="#8cc5a3"/><path d="M260 294 284 313h-6v19h-36v-19h-6z" fill="#f7f5f0"/><path d="M256 332v-9a4 4 0 0 1 8 0v9z" fill="#b4532a"/>
+<rect x="116" y="284" width="38" height="68" rx="7" fill="#1c1a17"/><rect x="121" y="291" width="28" height="52" fill="#f7ecd6"/><path d="M352 304h64v42h-64z" fill="#1c1a17"/><path d="M357 309h54v32h-54z" fill="#e2ede5"/><path d="M342 346h84v6h-84z" fill="#3d3a35"/>
+<path d="M136 270c10-60 100-70 118-4M384 288c-10-70-104-80-120-22" fill="none" stroke="#b4532a" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/></svg>
+<div><h2 class="big">Your records stay under your roof</h2><dl><div><dt>One file on your server</dt><dd>Your data lives in a SQLite database at home. No analytics, no tracking and no account with us.</dd></div><div><dt>Works when the internet doesn’t</dt><dd>Tuis runs on your home network. Use a VPN such as Tailscale when you’re out.</dd></div><div><dt>Free, with every feature</dt><dd>Tuis is open source. There’s no subscription and no paid tier.</dd></div><div><dt>Easy to back up</dt><dd>One Docker volume holds the database, photos and documents. Copy it to a USB drive if you like.</dd></div></dl></div></div></section>
 
-<!-- Principles -->
-<section class="principles">
-  <div class="container">
-    <h2>Why <span class="accent">self-host</span></h2>
-    <div class="principles-grid">
-      <div class="principle">
-        <h3>Data sovereignty</h3>
-        <p>Your household data stays in a SQLite file on your server. No third-party databases, no analytics, no telemetry. You own it completely.</p>
-      </div>
-      <div class="principle">
-        <h3>No cloud dependency</h3>
-        <p>Runs entirely on your local network. Access it via a VPN like Tailscale when you're out. If the internet goes down, Tuis doesn't.</p>
-      </div>
-      <div class="principle">
-        <h3>No subscriptions</h3>
-        <p>Deploy once, use forever. No monthly fees, no feature gates, no premium tiers. The full app is the only tier.</p>
-      </div>
-      <div class="principle">
-        <h3>Simple backup</h3>
-        <p>One Docker volume holds it all: the database, photos and documents. Back it up however you like: rsync, borg, or just copy it to a USB drive.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="phones"><div class="wrap"><div><h2 class="big">Take the house with you</h2><p>Check off the shopping when the supermarket has no signal. Record a fill-up with two photos. Use Tuis in your phone’s browser, or build the iPhone and Android app yourself.</p></div><div class="trio"><div><img loading="lazy" src="/screenshots/03-shopping-offline-mobile.png" alt="Shopping list with no connection"></div><div><img loading="lazy" src="/screenshots/01-dashboard-mobile.png" alt="Home screen with today’s chores and tonight’s meal"></div><div><img loading="lazy" src="/screenshots/12-refuel-mobile.png" alt="Quick refuel screen"></div></div></div></section>
 
-<hr class="section-rule">
-
-<!-- Screenshots -->
-<section id="screenshots" class="screenshots">
-  <div class="container container--wide">
-    <h2>See it in <span class="accent">action</span></h2>
-    <p class="screenshots-intro">Select a picture to see it full size. Everything shown is sample data.</p>
-
-    <h3>Every day</h3>
-    <p class="screenshots-lead">What needs doing, what’s for dinner and what to buy.</p>
-    <div class="screenshot-grid">
-        <a class="screenshot-card" href="/screenshots/01-dashboard.png">
-          <img src="/screenshots/01-dashboard.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Home: what to do now, tonight’s meal, the shopping and bills coming up</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/01-dashboard-dark.png">
-          <img src="/screenshots/01-dashboard-dark.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Every screen comes in dark mode too</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/02-tasks.png">
-          <img src="/screenshots/02-tasks.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Chores: grouped by late, today, this week and later</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/03-shopping.png">
-          <img src="/screenshots/03-shopping.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Shopping: colour-coded lists with quantities</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/04-meals.png">
-          <img src="/screenshots/04-meals.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Meals: plan the week, then send the ingredients to a shopping list</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/05-recipes.png">
-          <img src="/screenshots/05-recipes.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Recipes: scale the servings and get reminders to prep</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/09-together.png">
-          <img src="/screenshots/09-together.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Activities: places, films, restaurants and dishes to try together</span>
-        </a>
-    </div>
-
-    <h3>Projects around the house</h3>
-    <p class="screenshots-lead">Plan a job with Claude, then track what it takes and what it costs.</p>
-    <div class="screenshot-grid">
-        <a class="screenshot-card" href="/screenshots/15-projects.png">
-          <img src="/screenshots/15-projects.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Projects: the plan, the budget and the questions still to answer</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/15-timeline.png">
-          <img src="/screenshots/15-timeline.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Timeline: which job waits for which, and when the money goes</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/15-project-materials.png">
-          <img class="screenshot-card__end" src="/screenshots/15-project-materials.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Materials: quantities, prices and suppliers</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/15-project-method.png">
-          <img class="screenshot-card__end" src="/screenshots/15-project-method.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Method: step by step, with diagrams</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/15-project-site.png">
-          <img class="screenshot-card__end" src="/screenshots/15-project-site.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">See what a project changes on your site plan</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/16-site.png">
-          <img src="/screenshots/16-site.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Site plan: your block and house, drawn to scale</span>
-        </a>
-    </div>
-
-    <h3>The house</h3>
-    <p class="screenshots-lead">Everything you own, and who looks after it.</p>
-    <div class="screenshot-grid">
-        <a class="screenshot-card" href="/screenshots/12-vehicles-full.png">
-          <img src="/screenshots/12-vehicles.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Vehicles: rego, insurance, services, fuel and running costs</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/06-appliances.png">
-          <img src="/screenshots/06-appliances.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Appliances: warranties, documents and service history</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/17-inventory.png">
-          <img src="/screenshots/17-inventory.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Inventory: your tools and gear, and where they’re kept</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/07-vendors.png">
-          <img src="/screenshots/07-vendors.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Vendors: your trades, with ratings and past jobs</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/08-quotes.png">
-          <img src="/screenshots/08-quotes.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Quotes: labour and materials, next to your maintenance budget</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/11-settings.png">
-          <img src="/screenshots/11-settings.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Settings: people, devices, calendars and reminders</span>
-        </a>
-    </div>
-
-    <h3>Money and stats</h3>
-    <p class="screenshots-lead">See what the house costs, and where it’s heading.</p>
-    <div class="screenshot-grid">
-        <a class="screenshot-card" href="/screenshots/10-stats-full.png">
-          <img src="/screenshots/10-stats.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Stats: every chart in one place</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/13-finance.png">
-          <img src="/screenshots/13-finance.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Finance: recurring costs, property and expenses</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/13-recurring.png">
-          <img src="/screenshots/13-recurring.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Recurring costs: what to put aside each month</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/13-recurring-cost.png">
-          <img src="/screenshots/13-recurring-cost.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Price history: spot the renewals that creep up</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/13-property.png">
-          <img src="/screenshots/13-property.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Property: equity, home value, loan and repayments</span>
-        </a>
-        <a class="screenshot-card" href="/screenshots/13-expenses.png">
-          <img src="/screenshots/13-expenses.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Expenses: one-off costs by month and category</span>
-        </a>
-    </div>
-
-    <h3>On your phone</h3>
-    <p class="screenshots-lead">Use Tuis in your phone’s browser, or build the iPhone and Android app yourself.</p>
-    <div class="phone-grid">
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/01-dashboard-mobile.png">
-          <img src="/screenshots/01-dashboard-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Home</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/02-tasks-mobile.png">
-          <img src="/screenshots/02-tasks-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Chores</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/03-shopping-mobile.png">
-          <img src="/screenshots/03-shopping-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Shopping</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/03-shopping-offline-mobile.png">
-          <img src="/screenshots/03-shopping-offline-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Shopping with no signal</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/04-meals-mobile.png">
-          <img src="/screenshots/04-meals-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Meals</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/05-cook-mobile.png">
-          <img src="/screenshots/05-cook-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Cook mode</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/12-refuel-mobile.png">
-          <img src="/screenshots/12-refuel-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Quick refuel</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/12-vehicles-mobile.png">
-          <img src="/screenshots/12-vehicles-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Vehicles</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/15-timeline-mobile.png">
-          <img src="/screenshots/15-timeline-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Project timeline</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/10-stats-mobile.png">
-          <img src="/screenshots/10-stats-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Stats</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/08-quotes-mobile.png">
-          <img src="/screenshots/08-quotes-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Quotes</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/09-together-mobile.png">
-          <img src="/screenshots/09-together-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Activities</span>
-        </a>
-        <a class="screenshot-card screenshot-card--phone" href="/screenshots/14-more-mobile.png">
-          <img src="/screenshots/14-more-mobile.png" alt="" loading="lazy">
-          <span class="screenshot-card__caption">Everything else</span>
-        </a>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- Quick Install -->
-<section class="install" id="install">
-  <div class="container">
-    <h2>Get <span class="accent">started</span></h2>
-    <pre><code><span class="comment"># Create a directory for Tuis</span>
-mkdir tuis && cd tuis
-
-<span class="comment"># Download the compose file</span>
+<section class="start" id="install"><div class="wrap"><div><h2 class="big">Move in tonight</h2><p>You need a computer that stays on and has Docker. Run these commands, then open <b>http://your-server:6969</b>.</p><p><a href="/docs/">Read the docs</a> to set a password, make backups and connect Claude.</p></div>
+<div class="code"><button type="button" data-copy="cmd">Copy</button><pre id="cmd">mkdir tuis &amp;&amp; cd tuis
 curl -O https://raw.githubusercontent.com/heuwels/tuis/master/deploy/docker-compose.yml
+docker compose up -d</pre></div></div></section>
 
-<span class="comment"># Start it up</span>
-docker compose up -d</code></pre>
-    <p>Then open <code>http://your-server:6969</code> in your browser. That's it.</p>
-    <p>See the <a href="/docs/">full documentation</a> to set a password, make backups, use Tuis on your phone and connect it to Claude.</p>
-  </div>
-</section>
-
-<!-- Footer -->
 <footer>
-  <div class="container">
-    <nav class="footer-nav">
-      <a href="/docs/">Docs</a>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/heuwels/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/sponsors/heuwels" target="_blank" rel="noopener noreferrer">Sponsor</a>
-    </nav>
-    <p class="footer-copy"><em>Tuis</em> &middot; Afrikaans for "at home" &middot; Built by <a href="https://lukeboyle.com">Luke Boyle</a></p>
-    <p class="footer-copy">Inspired by <a href="https://micasa.dev">micasa.dev</a></p>
+  <div class="wrap">
+    <p>Built by <a href="https://lukeboyle.com">Luke Boyle</a>. Inspired by <a href="https://micasa.dev">micasa.dev</a>.</p>
+    <a href="/docs/">Docs</a>
+    <a href="https://github.com/heuwels/tuis">GitHub</a>
+    <a href="https://github.com/sponsors/heuwels">Sponsor</a>
   </div>
 </footer>
 
-<button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-  <span class="icon-sun">&#x2600;</span>
-  <span class="icon-moon">&#x1F319;</span>
-</button>
-
-<script>
-  function toggleTheme() {
-    var current = document.documentElement.getAttribute('data-theme');
-    var next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  }
-
-  // Open a screenshot over the page. Without JavaScript, the link opens the image.
-  document.querySelectorAll('.screenshot-card').forEach(function (card) {
-    card.addEventListener('click', function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      var dialog = document.createElement('dialog');
-      dialog.className = 'zoom';
-      dialog.setAttribute('aria-label', card.textContent.trim());
-      var close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'zoom__close';
-      close.setAttribute('aria-label', 'Close');
-      close.textContent = '\u00d7';
-      var img = document.createElement('img');
-      img.src = card.href;
-      img.alt = card.textContent.trim();
-      if (card.classList.contains('screenshot-card--phone')) img.className = 'zoom__phone';
-      dialog.append(close, img);
-      dialog.addEventListener('click', function () { dialog.close(); });
-      dialog.addEventListener('close', function () { dialog.remove(); });
-      document.body.appendChild(dialog);
-      dialog.showModal();
-    });
-  });
-</script>
-
+<script src="/site.js"></script>
 </body>
 </html>

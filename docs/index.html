@@ -6,27 +6,32 @@
   <title>Documentation | Tuis</title>
   <meta name="description" content="Install Tuis on your own server, back it up, use it on your phone and connect it to Claude.">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.setAttribute('data-theme', 'light');
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
     })();
   </script>
 </head>
 <body>
 
-<header class="docs-header">
-  <div class="container">
-    <p class="breadcrumb"><a href="/">tuis</a> / docs</p>
+<header class="top docs-header">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="/"><svg viewBox="96 118 320 252" aria-hidden="true"><path fill="#f7f5f0" d="M256 118 410 241h-37v123H139V241h-37z"/><path fill="#b4532a" d="M230 364v-73a26 26 0 0 1 52 0v73z"/></svg>Tuis</a>
+      <a href="/">Home</a>
+      <a href="https://github.com/heuwels/tuis">GitHub</a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    </nav>
     <h1>Documentation</h1>
   </div>
 </header>
 
-<div class="container">
+<div class="wrap">
   <div class="docs-layout">
     <main class="docs-body">
 
@@ -292,34 +297,15 @@ docker start tuis</code></pre>
   </div>
 </div>
 
-<!-- Footer -->
 <footer>
-  <div class="container">
-    <nav class="footer-nav">
-      <a href="/">Home</a>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/heuwels/tuis" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      <a href="https://github.com/sponsors/heuwels" target="_blank" rel="noopener noreferrer">Sponsor</a>
-    </nav>
-    <p class="footer-copy"><em>Tuis</em> &middot; Afrikaans for "at home" &middot; Built by <a href="https://lukeboyle.com">Luke Boyle</a></p>
-    <p class="footer-copy">Inspired by <a href="https://micasa.dev">micasa.dev</a></p>
+  <div class="wrap">
+    <p>Built by <a href="https://lukeboyle.com">Luke Boyle</a>. Inspired by <a href="https://micasa.dev">micasa.dev</a>.</p>
+    <a href="/">Home</a>
+    <a href="https://github.com/heuwels/tuis">GitHub</a>
+    <a href="https://github.com/sponsors/heuwels">Sponsor</a>
   </div>
 </footer>
 
-<button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-  <span class="icon-sun">&#x2600;</span>
-  <span class="icon-moon">&#x1F319;</span>
-</button>
-
-<script>
-  function toggleTheme() {
-    var current = document.documentElement.getAttribute('data-theme');
-    var next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  }
-</script>
-
+<script src="/site.js"></script>
 </body>
 </html>
